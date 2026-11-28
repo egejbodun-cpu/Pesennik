@@ -103,3 +103,11 @@ main { padding-bottom:150px; }
 
 
 
+
+/* Inline SVG icons inherit colors in both themes. */
+.icon { width:20px; height:20px; flex-shrink:0; vertical-align:middle; }
+button, .back { display:inline-flex; align-items:center; justify-content:center; gap:7px; }
+.arrow { display:inline-flex; }
+.search-field { position:relative; }
+.search-field > .icon { position:absolute; left:16px; top:50%; transform:translateY(-50%); color:var(--muted); pointer-events:none; }
+.search-field input[type=search] { padding-left:46px; }
