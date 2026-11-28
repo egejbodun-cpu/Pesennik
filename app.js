@@ -11,7 +11,7 @@ if(!song){app.innerHTML='<h1>Песня не найдена</h1><a href="index.h
 document.title=song.title+' — Песенник Ширы и Эгея';let shift=0,playing=false,last=0,position=window.scrollY,frame;
 const notes=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];const flats={Db:1,Eb:3,Gb:6,Ab:8,Bb:10};
 function transpose(chord){if(!shift)return chord;return chord.replace(/([A-G])([#b]?)/g,(_,n,a)=>{let i=flats[n+a]??notes.indexOf(n+a);return notes[(i+shift+24)%12];});}
-app.innerHTML=`<a class="back" href="index.html">← Оглавление</a><h1 class="song-title">${escapeHTML(song.title)}</h1><p class="note">${escapeHTML(song.note||'')}</p><div id="verses" class="verses"></div>${song.audio?`<audio controls preload="none" aria-label="Аудиозапись песни" src="${song.audio}"></audio>`:''}<div class="toolbar" role="region" aria-label="Управление песней"><div class="group"><span class="label">Тональность</span><button id="minus" aria-label="Понизить на полтона">−</button><span id="shift" aria-live="polite">0</span><button id="plus" aria-label="Повысить на полтона">+</button><button id="reset" aria-label="Исходная тональность">Сброс</button></div><div class="group"><button id="play" aria-pressed="false">▶ Прокрутка</button><input id="speed" type="range" min="5" max="80" value="25" aria-label="Скорость прокрутки"><output for="speed" id="speed-label">25 пкс/с</output></div></div>`;
+app.innerHTML=`<a class="back" href="index.html">← Оглавление</a><h1 class="song-title">${escapeHTML(song.title)}</h1><p class="note">${escapeHTML(song.note||'')}</p><div id="verses" class="verses"></div>${song.audio?`<audio controls preload="auto" aria-label="Аудиозапись песни" src="${song.audio}"></audio>`:''}<div class="toolbar" role="region" aria-label="Управление песней"><div class="group"><span class="label">Тональность</span><button id="minus" aria-label="Понизить на полтона">−</button><span id="shift" aria-live="polite">0</span><button id="plus" aria-label="Повысить на полтона">+</button><button id="reset" aria-label="Исходная тональность">Сброс</button></div><div class="group"><button id="play" aria-pressed="false">▶ Прокрутка</button><input id="speed" type="range" min="5" max="80" value="25" aria-label="Скорость прокрутки"><output for="speed" id="speed-label">25 пкс/с</output></div></div>`;
 function renderLine(line){
  const tokens=line.split(/(\[[^\]]+\])/);let pending='',color='',html='';
  const paint=text=>color?'<span style="color:'+color+'">'+text+'</span>':text;
@@ -36,6 +36,7 @@ function tick(t){if(!playing)return;if(last){position+=Math.min(t-last,100)/1000
 play.onclick=()=>{if(playing){stop();return;}playing=true;last=0;position=window.scrollY;play.textContent='Ⅱ Пауза';play.setAttribute('aria-pressed','true');frame=requestAnimationFrame(tick);};
 window.addEventListener('wheel',stop,{passive:true});window.addEventListener('touchstart',e=>{if(!e.target.closest('.toolbar'))stop();},{passive:true});window.addEventListener('keydown',e=>{if(['ArrowDown','ArrowUp','PageDown','PageUp','Home','End',' '].includes(e.key)&&!e.target.closest('.toolbar'))stop();});document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();});
 }}
+
 
 
 
