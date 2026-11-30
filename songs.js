@@ -986,7 +986,8 @@ const songs = [
         "Я к Ссету повернусь спиной,",
         "Чтобы быть с тобой."
       ]
-    ]
+    ],
+    "audio": "audio/shira-to-egey.mp3"
   },
   {
     "id": "egey-to-shira",
